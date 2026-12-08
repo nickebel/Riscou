@@ -367,6 +367,11 @@
     canvasFill = "#FFFFFF";
     strokes = [];
     activeStroke = null;
+    currentColor = COLORS[0];
+    brushSize = 5;
+    setActiveTool("pen");
+    $(".color-dot").forEach((button, index) => button.classList.toggle("selected", index === 0));
+    $(".size-button").forEach((button) => button.classList.toggle("selected", Number(button.dataset.size) === brushSize));
     $("#gameHeading").textContent = "Hora de rabiscar!";
     $("#roundLabel").textContent = "RODADA " + roundNumber + "/" + currentRoom.rounds;
     $("#timer").textContent = formatTime(secondsLeft);
@@ -482,16 +487,20 @@
       const avatar = document.createElement("span");
       avatar.className = "avatar " + AVATAR_CLASSES[index % AVATAR_CLASSES.length];
       avatar.textContent = player.name.charAt(0).toUpperCase();
+      const copy = document.createElement("span");
+      copy.className = "score-player-copy";
       const name = document.createElement("span");
       name.className = "score-player-name";
       name.textContent = player.name;
+      const score = document.createElement("small");
+      score.className = "score-player-points";
+      score.textContent = (player.name === profile.name ? gameScore : Number(player.score || 0)) + " pts";
+      copy.append(name, score);
       const status = document.createElement("span");
       status.className = "score-status" + (player.guessed ? " is-correct" : "");
       status.textContent = player.guessed ? "✓" : player.name === drawerName ? "✎" : "·";
       status.setAttribute("aria-label", player.guessed ? "Acertou" : player.name === drawerName ? "Desenhando" : "Jogando");
-      const score = document.createElement("strong");
-      score.textContent = (player.name === profile.name ? gameScore : Number(player.score || 0)) + " pts";
-      row.append(position, avatar, name, status, score);
+      row.append(position, avatar, copy, status);
       target.append(row);
     });
   }
