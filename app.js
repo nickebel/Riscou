@@ -244,7 +244,7 @@
     empty.className = "empty-state";
     const art = document.createElement("img");
     art.className = "mascot-empty mascot-empty-large";
-    art.src = "./assets/riscou-mascot.webp";
+    art.src = "./assets/riscou-mascot-sticker.webp";
     art.alt = "Mascote lápis do Riscou convidando para criar uma sala";
     const heading = document.createElement("h3");
     heading.textContent = headingText;
@@ -298,7 +298,7 @@
     if (!featured.length) {
       const art = document.createElement("img");
       art.className = "mascot-empty";
-      art.src = "./assets/riscou-mascot.webp";
+      art.src = "./assets/riscou-mascot-sticker.webp";
       art.alt = "Mascote lápis do Riscou convidando para criar a primeira sala";
       const copy = document.createElement("div");
       copy.className = "empty-copy";
