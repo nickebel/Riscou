@@ -575,7 +575,7 @@
       canvas.setPointerCapture(event.pointerId);
       const point = canvasPoint(event);
       if (useToolAtPoint(point)) return;
-      const strokeColor = activeTool === "eraser" ? "#FFFFFF" : currentColor;
+      const strokeColor = activeTool === "eraser" ? canvasFill : currentColor;
       activeStroke = { color: strokeColor, width: brushSize, points: [point] };
       redrawCanvas();
     });
