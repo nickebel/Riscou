@@ -357,7 +357,7 @@
     if (!currentRoom) return;
     const list = WORDS[currentRoom.category] || WORDS["Variadas"];
     currentWord = list[Math.floor(Math.random() * list.length)];
-    gameScore = 0;
+    gameScore = Number(currentRoom.players.find((player) => player.name === profile.name)?.score || 0);
     secondsLeft = currentRoom.time;
     roundDuration = currentRoom.time;
     roundNumber = 1;
@@ -494,7 +494,7 @@
       name.textContent = player.name;
       const score = document.createElement("small");
       score.className = "score-player-points";
-      score.textContent = (player.name === profile.name ? gameScore : Number(player.score || 0)) + " pts";
+      score.textContent = Number(player.score || 0) + " pts";
       copy.append(name, score);
       const status = document.createElement("span");
       status.className = "score-status" + (player.guessed ? " is-correct" : "");
