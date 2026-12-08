@@ -698,3 +698,10 @@ a{color:inherit}
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+@media(min-width:901px){
+  body:has(.game-view.active) .page-paper{padding-top:10px;padding-bottom:10px}
+  body:has(.game-view.active) .topbar{margin-bottom:12px}
+  .game-view.active{height:calc(100vh - 102px);min-height:0;max-height:none}
+  .game-prototype-note{display:none}
+}
