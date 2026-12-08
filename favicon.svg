@@ -1,8 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect x="2" y="2" width="60" height="60" rx="16" fill="#FAF8F5" stroke="#1E1E2E" stroke-width="4"/>
-  <path d="M16 43 39 13l11 9-23 30-14 4Z" fill="#6C5CE7" stroke="#1E1E2E" stroke-width="3" stroke-linejoin="round"/>
-  <path d="m39 13 6-7 11 9-6 7Z" fill="#FDCB6E" stroke="#1E1E2E" stroke-width="3" stroke-linejoin="round"/>
-  <path d="m13 56 3-13 11 9Z" fill="#FF7675" stroke="#1E1E2E" stroke-width="3" stroke-linejoin="round"/>
-  <path d="m22 34 10 8" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
-  <path d="M45 43q7-8 12-1" fill="none" stroke="#00B894" stroke-width="4" stroke-linecap="round"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="15" fill="#2E6F5E" stroke="#F4EFE6" stroke-width="3"/>
+  <g transform="rotate(-7 31 32)" stroke="#1B3B32" stroke-linecap="round" stroke-linejoin="round">
+    <!-- pencil eraser and cap -->
+    <path d="M22 11.5Q22 7.5 26 7.5H37Q41 7.5 41 11.5V17H22Z" fill="#F4EFE6" stroke-width="2.8"/>
+    <path d="M22 12.5Q31.5 9.5 41 12.5M22 15Q31.5 12 41 15" fill="none" stroke-width="2"/>
+    <!-- pencil body and sharpened tip -->
+    <path d="M22 17H41V45L31.5 57L22 45Z" fill="#F4EFE6" stroke-width="3"/>
+    <path d="M22 45H41L31.5 57Z" fill="#E7DDC8" stroke-width="2.6"/>
+    <path d="M28.5 51.5L31.5 57L34.5 51.5" fill="none" stroke-width="2"/>
+    <!-- expressive eyebrows -->
+    <path d="M25.5 25Q29 22.5 32 24M34 24Q37.5 22 39 24" fill="none" stroke-width="2.8"/>
+    <!-- half-lidded eyes -->
+    <ellipse cx="28.5" cy="29.5" rx="4.1" ry="5" fill="#F4EFE6" stroke-width="2"/>
+    <ellipse cx="37" cy="29.5" rx="4.1" ry="5" fill="#F4EFE6" stroke-width="2"/>
+    <path d="M24.5 28.5Q28.5 25 32.5 28.5M33 28.5Q37 25 41 28.5" fill="#1B3B32" stroke-width="1.6"/>
+    <circle cx="29.5" cy="31" r="1.7" fill="#1B3B32" stroke="none"/>
+    <circle cx="36.5" cy="31" r="1.7" fill="#1B3B32" stroke="none"/>
+    <path d="M28 37Q32 41 37 36.5" fill="none" stroke-width="2.2"/>
+    <!-- rubber-hose arm and waving glove -->
+    <path d="M41 34Q45 36 46 32Q47 28 49 27" fill="none" stroke-width="3"/>
+    <path d="M47 27Q45 23 48 22Q50 21 51 24Q53 20 55 22Q57 24 54 27Q57 25 58 28Q58 31 54 32L50 34Q46 34 45 31Z" fill="#F4EFE6" stroke-width="2"/>
+    <!-- opposite arm and glove -->
+    <path d="M22 34Q17 34 17 39Q17 42 14 43" fill="none" stroke-width="3"/>
+    <path d="M12.5 41Q9 39 8 42Q7 44 10 46Q7 48 10 50Q12 52 15 49Q17 52 19 49Q21 46 17 44L14 42Z" fill="#F4EFE6" stroke-width="2"/>
+  </g>
+  <path d="M47 8L50 5M51 11L56 10" stroke="#E5A93C" stroke-width="2.2" stroke-linecap="round"/>
 </svg>
