@@ -2,23 +2,23 @@
 
 **Desenha. Chuta. Acerta.**
 
-Riscou! é um jogo de desenho e adivinhação para jogar com amigos. O projeto usa uma identidade visual própria inspirada em sketchbooks e papelaria moderna: papel off-white pontilhado, tinta escura, roxo elétrico, amarelo marca-texto, coral e verde menta.
+Riscou! é um jogo de desenho e adivinhação para jogar com amigos. A direção de arte atual é **Retro Rubber-Hose Sticker / Editorial Vintage Minimalista**, inspirada em cartuns clássicos: verde-floresta texturizado, creme papel, contornos verde-musgo e o mascote lápis oficial em estilo rubber-hose.
 
 ## Experiência disponível nesta versão
 
-- Home com prévia ilustrada do jogo e cards explicando a dinâmica.
-- Navegação superior com Início, Salas Públicas, Entrar com Código e Perfil.
-- Perfil local com apelido e avatar de iniciais.
+- Home com hero verde-floresta, slogan em destaque e mascote oficial em sticker.
+- Topbar flutuante com Início, Salas Públicas, Entrar com Código e Perfil.
+- Perfil local com apelido e avatar.
 - Modal para criar sala, escolher categoria, rodadas, tempo e privacidade.
 - Entrada por código e busca de salas públicas.
-- Lobby com ticket de convite, cópia do código, jogadores, anfitrião e espaços de espera.
+- Lobby com ticket de convite, cópia do código, avatares, coroa do anfitrião e espaços aguardando jogadores.
 - Ateliê em três colunas no desktop e layout empilhado no celular.
-- Canvas de desenho com 16 cores, quatro tamanhos de pincel, borracha, preenchimento de fundo, desfazer (Ctrl+Z) e limpar.
+- Canvas com 16 cores, quatro tamanhos de pincel, borracha, preenchimento do fundo, desfazer (Ctrl+Z) e limpar.
 - Palavra secreta com controle de ocultar/revelar.
-- Temporizador circular que alerta nos últimos 15 segundos.
+- Temporizador circular que muda para coral nos últimos 15 segundos.
 - Chat de palpites com estados de tentativa, palpite próximo e acerto.
 - Placar local com posição, pontuação e status do jogador.
-- Preferência de movimento reduzido e estados de foco visíveis para teclado.
+- Preferência de movimento reduzido e estados de foco para teclado.
 
 ## Limitação importante: modo local
 
@@ -48,16 +48,15 @@ Arquivos principais:
 - `styles.css` — sistema visual, superfícies, responsividade e estados interativos.
 - `app.js` — navegação, criação/entrada em salas e demonstração local de jogo.
 - `assets/riscou-mascot-sticker.webp` — mascote lápis recortado em sticker transparente, derivado da imagem enviada.
-- `assets/riscou-mascot.webp` — versão original texturizada do mascote.
+- `assets/riscou-mascot.webp` — versão original do mascote com fundo verde texturizado.
 - `favicon.svg` — ícone do Riscou!.
 
-## Identidade visual
+## Sistema visual
 
-- Papel: `#FAF8F5`
-- Tinta: `#1E1E2E`
-- Roxo elétrico: `#6C5CE7`
-- Verde menta: `#00B894`
-- Amarelo marca-texto: `#FDCB6E`
-- Coral: `#FF7675`
+- Verde-floresta: `#2E6F5E`
+- Creme papel: `#F4EFE6`
+- Verde-musgo / contorno: `#1B3B32`
+- Amarelo mostarda: `#E5A93C`
+- Coral queimado: `#D9534F`
 
-Títulos em Fredoka, interface em DM Sans e códigos/cronômetro em JetBrains Mono.
+Títulos em Fredoka, interface em DM Sans e códigos/cronômetro em JetBrains Mono. Cards, botões e painéis usam contornos escuros e sombras sólidas para o acabamento de adesivos recortados.
