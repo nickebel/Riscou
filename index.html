@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171329">
+  <meta name="description" content="Riscou! — Desenha, chuta e acerta. Um jogo de desenho e adivinhação para jogar com os amigos.">
+  <title>Riscou! — Desenha. Chuta. Acerta.</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="site-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-view="home" aria-label="Riscou, início">
+        <span class="brand-crown">✦</span><span>Riscou<span class="brand-bang">!</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <button class="nav-link active" data-view="home"><span class="nav-icon">⌂</span><span>Início</span></button>
+        <button class="nav-link" data-view="rooms"><span class="nav-icon">◎</span><span>Salas públicas</span></button>
+        <button class="nav-link" data-action="create"><span class="nav-icon">＋</span><span>Criar sala</span></button>
+        <button class="nav-link" data-action="join"><span class="nav-icon">⌗</span><span>Entrar com código</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="mini-profile">
+          <div class="avatar avatar-yellow" id="sideAvatar">N</div>
+          <div class="mini-profile-copy"><strong id="sideName">Visitante</strong><span>Pronto pra jogar?</span></div>
+          <button class="icon-button tiny" data-action="profile" aria-label="Editar perfil">✎</button>
+        </div>
+        <div class="sidebar-note"><span class="online-dot"></span> Sua próxima partida começa aqui.</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu icon-button" data-action="menu" aria-label="Abrir menu">☰</button>
+        <div class="breadcrumb"><span>Riscou!</span><span class="crumb-divider">/</span><strong id="pageLabel">Início</strong></div>
+        <div class="topbar-actions">
+          <div class="player-pill"><div class="avatar avatar-yellow small" id="topAvatar">N</div><span id="topName">Visitante</span></div>
+        </div>
+      </header>
+
+      <section class="view active" id="homeView">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="sparkle">✳</span> O JOGO DA GALERA</div>
+            <h1>Desenha.<br>Chuta. <em>Acerta.</em></h1>
+            <p>Uma palavra, um desenho duvidoso e várias tentativas. Reúna os amigos e descubra quem manda bem no traço — e quem só passa vergonha.</p>
+            <div class="hero-actions">
+              <button class="button button-primary button-large" data-action="quick-play"><span class="button-play">▶</span> Jogar agora <span class="button-arrow">↗</span></button>
+              <button class="button button-outline button-large" data-action="create"><span>＋</span> Criar sala</button>
+            </div>
+            <div class="hero-social-proof"><div class="avatar-stack"><span class="avatar avatar-pink">J</span><span class="avatar avatar-blue">M</span><span class="avatar avatar-green">A</span><span class="avatar avatar-orange">+</span></div><span>Chame a galera. A diversão é melhor em grupo.</span></div>
+          </div>
+          <div class="hero-art" aria-label="Mascote do Riscou segurando um lápis e um desenho">
+            <div class="art-splash splash-one"></div><div class="art-splash splash-two"></div>
+            <div class="doodle-star star-one">✦</div><div class="doodle-star star-two">✳</div>
+            <div class="mascot">
+              <div class="mascot-crown">♛</div>
+              <div class="mascot-body"><div class="mascot-eye eye-left"></div><div class="mascot-eye eye-right"></div><div class="mascot-mouth"></div><div class="mascot-arm arm-left"></div><div class="mascot-arm arm-right"></div></div>
+              <div class="mascot-pencil"><span></span></div>
+              <div class="mascot-paper"><div class="paper-clip"></div><div class="cat-doodle"><span class="cat-ear left"></span><span class="cat-ear right"></span><span class="cat-face">ᴗ</span><i></i><b></b></div><div class="paper-scribble"></div></div>
+            </div>
+            <div class="art-caption"><span class="caption-dot"></span> criatividade duvidosa é bem-vinda</div>
+          </div>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card feature-purple"><div class="feature-icon">✎</div><div><h3>Desenhe</h3><p>Receba uma palavra e solte o artista que existe em você.</p></div><span class="feature-mark">01</span></article>
+          <article class="feature-card feature-blue"><div class="feature-icon">⌕</div><div><h3>Advinhe</h3><p>Decifre os rabiscos antes que o tempo acabe.</p></div><span class="feature-mark">02</span></article>
+          <article class="feature-card feature-yellow"><div class="feature-icon">♛</div><div><h3>Pontue</h3><p>Some pontos, suba no placar e vire lenda.</p></div><span class="feature-mark">03</span></article>
+          <article class="feature-card feature-green"><div class="feature-icon">♧</div><div><h3>Jogue junto</h3><p>Crie uma sala e convide seus amigos por código.</p></div><span class="feature-mark">04</span></article>
+        </div>
+
+        <section class="section-block">
+          <div class="section-heading"><div><div class="eyebrow muted-eyebrow">ENCONTRE SUA TURMA</div><h2>Salas em destaque <span class="heading-star">✦</span></h2></div><button class="text-button" data-view="rooms">Ver salas <span>→</span></button></div>
+          <div class="empty-rooms" id="featuredRooms">
+            <div class="empty-illustration">✎</div><div><strong>O quadro ainda está em branco.</strong><p>Crie a primeira sala e chame seus amigos para jogar.</p></div><button class="button button-small button-secondary" data-action="create">Criar primeira sala <span>＋</span></button>
+          </div>
+        </section>
+        <footer class="footer"><span>Riscou! <b>✳</b> Feito para desenhar sem medo de errar.</span><span>Uma ideia original, rabisco por rabisco.</span></footer>
+      </section>
+
+      <section class="view" id="roomsView">
+        <div class="page-intro"><div class="eyebrow muted-eyebrow">JOGUE COM A GALERA</div><h1>Salas públicas</h1><p>Encontre uma partida aberta ou crie a sua própria sala.</p></div>
+        <div class="rooms-toolbar"><div class="search-box"><span>⌕</span><input id="roomSearch" type="search" placeholder="Buscar sala pelo nome..." aria-label="Buscar sala"></div><button class="button button-primary" data-action="create">＋ Criar sala</button></div>
+        <div class="room-list" id="roomList"><div class="empty-state"><div class="empty-illustration">◎</div><h3>Nenhuma sala por aqui ainda</h3><p>Seja o primeiro a abrir as portas.</p><button class="button button-primary" data-action="create">Criar uma sala</button></div></div>
+      </section>
+
+      <section class="view" id="lobbyView">
+        <div class="page-intro lobby-intro"><div><div class="eyebrow muted-eyebrow">SALA DE ESPERA</div><h1 id="lobbyTitle">Sua sala</h1><p>Chame seus amigos. A partida começa quando todo mundo chegar.</p></div><button class="button button-outline" data-action="leave-lobby">← Voltar</button></div>
+        <div class="lobby-layout">
+          <div class="panel lobby-main"><div class="panel-heading"><div><span class="eyebrow muted-eyebrow">CÓDIGO DE CONVITE</span><div class="room-code" id="roomCode">ABC123</div></div><button class="button button-small button-secondary" data-action="copy-code">Copiar código ↗</button></div><div class="panel-divider"></div><div class="section-heading compact"><h2>Jogadores <span class="player-count" id="playerCount">1/8</span></h2><span class="host-tag">✦ anfitrião</span></div><div class="lobby-players" id="lobbyPlayers"></div><div class="lobby-status"><span class="online-dot"></span><span id="lobbyStatusText">Esperando a galera chegar...</span></div></div>
+          <aside class="panel lobby-settings"><span class="eyebrow muted-eyebrow">CONFIGURAÇÕES</span><div class="setting-row"><span>Categoria</span><strong id="lobbyCategory">Variadas</strong></div><div class="setting-row"><span>Rodadas</span><strong id="lobbyRounds">5</strong></div><div class="setting-row"><span>Tempo por desenho</span><strong id="lobbyTime">80 segundos</strong></div><div class="setting-row"><span>Tipo de sala</span><strong id="lobbyPrivacy">Privada</strong></div><div class="host-only-note">✦ Só o anfitrião pode iniciar a partida.</div><button class="button button-primary button-block" data-action="start-game">Começar partida <span>→</span></button></aside>
+        </div>
+        <p class="prototype-note"><span>ⓘ</span> Prévia inicial: esta sala está salva neste navegador. O modo online com amigos em dispositivos diferentes será conectado na próxima etapa.</p>
+      </section>
+
+      <section class="view" id="gameView">
+        <div class="game-top"><div><span class="eyebrow muted-eyebrow">RODADA <b id="roundLabel">1</b></span><h1 id="gameHeading">Hora de rabiscar!</h1></div><div class="timer-pill"><span>◷</span><strong id="timer">01:20</strong></div><button class="button button-outline button-small" data-action="leave-game">Sair da partida</button></div>
+        <div class="game-layout">
+          <div class="drawing-panel panel"><div class="drawing-toolbar"><div class="tool-label">SEU ATELIÊ <span>✳</span></div><div class="color-tools" id="colorTools"><button class="color-dot selected" data-color="#252238" style="--dot:#252238" aria-label="Preto"></button><button class="color-dot" data-color="#f05c78" style="--dot:#f05c78" aria-label="Rosa"></button><button class="color-dot" data-color="#ffbd35" style="--dot:#ffbd35" aria-label="Amarelo"></button><button class="color-dot" data-color="#36b99b" style="--dot:#36b99b" aria-label="Verde"></button><button class="color-dot" data-color="#5b8def" style="--dot:#5b8def" aria-label="Azul"></button><button class="color-dot" data-color="#9561db" style="--dot:#9561db" aria-label="Roxo"></button></div><div class="tool-actions"><button class="icon-button" data-action="undo" title="Desfazer">↶</button><button class="icon-button" data-action="clear-canvas" title="Limpar">⌫</button></div></div><canvas id="drawingCanvas" aria-label="Área de desenho"></canvas><div class="drawing-footer"><span>✎ Faça seu melhor rabisco!</span><span id="wordHint">Sua palavra aparecerá aqui</span></div></div>
+          <aside class="game-side"><div class="panel word-panel"><span class="eyebrow muted-eyebrow">SUA PALAVRA</span><div class="word-display" id="wordDisplay">??????</div><small>Não deixe os outros verem!</small></div><div class="panel chat-panel"><div class="chat-heading"><h3>Palpites</h3><span class="online-dot"></span></div><div class="chat-messages" id="chatMessages"><div class="chat-system">A partida começou. Mande seu palpite!</div></div><form class="guess-form" id="guessForm"><input id="guessInput" type="text" placeholder="Digite seu palpite..." autocomplete="off" maxlength="80" aria-label="Seu palpite"><button type="submit" aria-label="Enviar palpite">➤</button></form></div><div class="panel scoreboard"><h3>Placar</h3><div id="scoreboardPlayers"></div></div></aside>
+        </div>
+        <p class="prototype-note"><span>ⓘ</span> Modo de demonstração local: o desenho e o chat são interativos neste navegador, sem sincronização entre jogadores ainda.</p>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close icon-button" data-action="close-modal" aria-label="Fechar">×</button>
+      <div class="modal-sticker" id="modalSticker">✎</div>
+      <div class="eyebrow muted-eyebrow" id="modalEyebrow">VAMOS JOGAR?</div>
+      <h2 id="modalTitle">Criar uma sala</h2>
+      <p class="modal-description" id="modalDescription">Prepare a partida e convide quem você quiser.</p>
+      <form id="createForm" class="modal-form">
+        <label class="field-label">Nome da sala<input id="roomName" type="text" maxlength="24" placeholder="Ex.: Bagunça de quinta" value="Sala da galera" required></label>
+        <div class="field-grid"><label class="field-label">Categoria<select id="category"><option>Variadas</option><option>Memes da internet</option><option>Jogos</option><option>Desenhos e animes</option><option>Filmes e séries</option><option>Famosos</option><option>Objetos e lugares</option></select></label><label class="field-label">Rodadas<select id="rounds"><option value="3">3 rodadas</option><option value="5" selected>5 rodadas</option><option value="8">8 rodadas</option><option value="10">10 rodadas</option></select></label></div>
+        <label class="field-label">Tempo para desenhar<select id="drawTime"><option value="60">60 segundos</option><option value="80" selected>80 segundos</option><option value="100">100 segundos</option><option value="120">120 segundos</option></select></label>
+        <label class="toggle-row"><span><strong>Sala privada</strong><small>Só entra quem tiver o código.</small></span><input id="privateRoom" type="checkbox" checked><span class="toggle-switch"></span></label>
+        <button class="button button-primary button-block button-large" type="submit" id="modalSubmit">Criar sala <span>→</span></button>
+      </form>
+      <form id="joinForm" class="modal-form" hidden><label class="field-label">Código da sala<input id="joinCode" type="text" maxlength="6" placeholder="Ex.: A7K2Q9" autocomplete="off" required></label><label class="field-label">Seu apelido<input id="joinName" type="text" maxlength="18" placeholder="Como quer ser chamado?"></label><button class="button button-primary button-block button-large" type="submit">Entrar na sala <span>→</span></button></form>
+      <form id="profileForm" class="modal-form" hidden><label class="field-label">Seu apelido<input id="profileName" type="text" maxlength="18" placeholder="Como quer ser chamado?" required></label><button class="button button-primary button-block button-large" type="submit">Salvar perfil ✓</button></form>
+      <div class="modal-feedback" id="modalFeedback" role="status"></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
