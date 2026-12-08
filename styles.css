@@ -705,3 +705,10 @@ a{color:inherit}
   .game-view.active{height:calc(100vh - 102px);min-height:0;max-height:none}
   .game-prototype-note{display:none}
 }
+
+.featured-room-card{flex:1 1 260px;min-width:0}
+.empty-rooms:has(.featured-room-card){align-items:stretch;flex-wrap:wrap;border-style:solid}
+.feature-number,.host-tag{
+  background-image:radial-gradient(rgba(27,59,50,.18) .65px,transparent .85px);
+  background-size:5px 5px;
+}
