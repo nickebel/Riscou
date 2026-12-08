@@ -2,34 +2,38 @@
 
 **Desenha. Chuta. Acerta.**
 
-Riscou! é um jogo original de desenho e adivinhação, criado para jogar com amigos. Esta primeira entrega contém a identidade visual, a interface responsiva e uma demonstração local das principais telas.
+Riscou! é um jogo de desenho e adivinhação para jogar com amigos. O projeto usa uma identidade visual própria inspirada em sketchbooks e papelaria moderna: papel off-white pontilhado, tinta escura, roxo elétrico, amarelo marca-texto, coral e verde menta.
 
-## O que já funciona
+## Experiência disponível nesta versão
 
-- Página inicial com identidade visual própria.
-- Perfil local com apelido salvo no navegador.
-- Criação de salas e geração de código de convite.
-- Lista de salas públicas criadas no mesmo navegador.
-- Entrada em salas pelo código (na mesma instalação/navegador).
-- Lobby com categoria, número de rodadas, tempo e privacidade.
-- Partida demonstrativa com canvas para desenhar, cores, desfazer e limpar.
-- Temporizador, campo de palpites e pontuação de demonstração.
-- Layout adaptado para celular e desktop.
+- Home com prévia ilustrada do jogo e cards explicando a dinâmica.
+- Navegação superior com Início, Salas Públicas, Entrar com Código e Perfil.
+- Perfil local com apelido e avatar de iniciais.
+- Modal para criar sala, escolher categoria, rodadas, tempo e privacidade.
+- Entrada por código e busca de salas públicas.
+- Lobby com ticket de convite, cópia do código, jogadores, anfitrião e espaços de espera.
+- Ateliê em três colunas no desktop e layout empilhado no celular.
+- Canvas de desenho com 16 cores, quatro tamanhos de pincel, borracha, preenchimento de fundo, desfazer (Ctrl+Z) e limpar.
+- Palavra secreta com controle de ocultar/revelar.
+- Temporizador circular que alerta nos últimos 15 segundos.
+- Chat de palpites com estados de tentativa, palpite próximo e acerto.
+- Placar local com posição, pontuação e status do jogador.
+- Preferência de movimento reduzido e estados de foco visíveis para teclado.
 
-## Limitação desta primeira versão
+## Limitação importante: modo local
 
-As salas e jogadores ainda são armazenados somente no navegador (localStorage). Portanto, **o multiplayer entre dispositivos diferentes ainda não está ativo**. O chat, o placar e os desenhos da demonstração não são sincronizados com outras pessoas.
+Esta versão é uma demonstração funcional no navegador. Perfil e salas são armazenados no `localStorage`; o código de convite não conecta navegadores ou aparelhos diferentes. Canvas, chat, presença, pontos e timer ainda não são sincronizados online. Para jogar em dispositivos diferentes, será necessário ativar o backend multiplayer.
 
 ## Próxima etapa: multiplayer online
 
 A arquitetura planejada é:
 
 - Supabase Auth para identidade dos jogadores (ou entrada de convidado).
-- Supabase Database para salas, participantes, rodadas e pontuações.
-- Supabase Realtime para presença, chat, estado da partida e eventos de desenho.
-- Políticas RLS para impedir que jogadores alterem dados de outras salas.
+- Supabase Database para salas, participantes, rodadas, pontuações e estado da partida.
+- Supabase Realtime para presença, chat, estado e eventos de desenho.
+- Políticas RLS para proteger salas e impedir alterações não autorizadas.
 
-Antes de ativar o modo online, será necessário criar o projeto Supabase, aplicar o esquema SQL e configurar as variáveis públicas de conexão no frontend. Não coloque chaves secretas ou a service_role no código do navegador.
+Antes de ativar o modo online, será necessário criar um projeto Supabase, aplicar o esquema SQL, configurar a URL e a chave pública (anon/publishable) no frontend e definir as políticas de acesso. Nunca coloque a chave `service_role` ou qualquer segredo no código do navegador.
 
 ## Publicar no GitHub Pages
 
@@ -40,11 +44,18 @@ Antes de ativar o modo online, será necessário criar o projeto Supabase, aplic
 
 Arquivos principais:
 
-- index.html — estrutura das páginas e modais.
-- styles.css — identidade visual e responsividade.
-- app.js — navegação e demonstração local.
-- favicon.svg — ícone do Riscou!.
+- `index.html` — estrutura das telas, modais e ferramentas do Ateliê.
+- `styles.css` — sistema visual, superfícies, responsividade e estados interativos.
+- `app.js` — navegação, criação/entrada em salas e demonstração local de jogo.
+- `favicon.svg` — ícone do Riscou!.
 
-## Identidade
+## Identidade visual
 
-Paleta principal: roxo profundo, amarelo, rosa, azul e verde. O mascote é um personagem original inspirado em rabiscos e materiais de desenho.
+- Papel: `#FAF8F5`
+- Tinta: `#1E1E2E`
+- Roxo elétrico: `#6C5CE7`
+- Verde menta: `#00B894`
+- Amarelo marca-texto: `#FDCB6E`
+- Coral: `#FF7675`
+
+Títulos em Fredoka, interface em DM Sans e códigos/cronômetro em JetBrains Mono.
