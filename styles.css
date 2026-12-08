@@ -613,3 +613,37 @@ body{
 @media(prefers-reduced-motion:reduce){
   .hero-mascot,.feature-card,.button,.player-pill{transition:none!important}
 }
+
+
+/* Transparent, die-cut version of the official pencil character. */
+.brand-mascot-mini{
+  width:43px;height:43px;object-fit:contain;border:0;border-radius:0;outline:0;
+  background:transparent;box-shadow:none;filter:drop-shadow(2px 2px 0 #1B3B32);
+}
+.brand{gap:5px}
+.hero-mascot{
+  width:min(100%,390px);max-height:390px;object-fit:contain;
+  border:0;border-radius:0;outline:0;background:transparent;box-shadow:none;
+  filter:drop-shadow(6px 6px 0 #1B3B32);transform:rotate(1.2deg);
+}
+.hero-mascot:hover{transform:rotate(-1deg) translateY(-3px)}
+.mascot-empty{
+  width:95px;height:95px;object-fit:contain;object-position:center;
+  background:transparent;border:0;outline:0;border-radius:0;box-shadow:none;
+  filter:drop-shadow(4px 4px 0 #1B3B32);flex-shrink:0;
+}
+.mascot-empty-large{width:136px;height:136px;display:block;margin:0 auto 14px}
+.empty-state{display:flex;flex-direction:column;align-items:center}
+.empty-rooms .mascot-empty{margin-left:0}
+@media(min-width:901px){
+  body:has(.game-view.active) .page-paper{padding-top:10px;padding-bottom:10px}
+  body:has(.game-view.active) .topbar{margin-bottom:12px}
+  .game-view.active{height:calc(100vh - 110px);min-height:0;max-height:none}
+  .game-prototype-note{display:none}
+}
+@media(max-width:650px){
+  .brand-mascot-mini{width:35px;height:35px}
+  .hero-mascot{width:min(80vw,285px);max-height:285px;border:0;outline:0;box-shadow:none;filter:drop-shadow(5px 5px 0 #1B3B32)}
+  .mascot-empty{width:82px;height:82px}
+  .mascot-empty-large{width:124px;height:124px}
+}
