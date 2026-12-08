@@ -234,6 +234,7 @@
     $("#roundLabel").textContent = "1/" + currentRoom.rounds;
     $("#gameHeading").textContent = "Hora de rabiscar!";
     $("#timer").textContent = formatTime(secondsLeft);
+    $("#timer").style.color = "";
     $("#chatMessages").replaceChildren();
     addChatSystem("Você está desenhando. Os palpites aparecem aqui.");
     showView("game");
@@ -405,6 +406,8 @@
       $("#roomName").value = "Partida rápida";
       $("#privateRoom").checked = false;
       createRoom({ quick: true });
+      $("#roomName").value = "Sala da galera";
+      $("#privateRoom").checked = true;
     }
     if (action === "menu") $("#sidebar").classList.toggle("open");
     if (action === "copy-code") copyRoomCode();
@@ -415,7 +418,7 @@
     if (action === "undo") { strokes.pop(); redrawCanvas(); }
     if (action === "join-room") {
       const room = findRoom(actionButton.dataset.code);
-      if (room) { currentRoom = room; if (!room.players.some((player) => player.name === profile.name)) room.players.push({ name: profile.name, score: 0 }); persistRooms(); showView("lobby"); }
+      if (room) joinRoom(room.id, profile.name);
     }
   });
 
