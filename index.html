@@ -2,111 +2,195 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171329">
-  <meta name="description" content="Riscou! — Desenha, chuta e acerta. Um jogo de desenho e adivinhação para jogar com os amigos.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FAF8F5">
+  <meta name="description" content="Riscou! — Desenha. Chuta. Acerta. Um jogo de desenho e adivinhação para jogar com os amigos.">
   <title>Riscou! — Desenha. Chuta. Acerta.</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
   <script src="./app.js" defer></script>
 </head>
 <body>
-  <div class="site-shell">
-    <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#" data-view="home" aria-label="Riscou, início">
-        <span class="brand-crown">✦</span><span>Riscou<span class="brand-bang">!</span></span>
+  <div class="page-paper">
+    <header class="topbar">
+      <a class="brand" href="#" data-view="home" aria-label="Riscou! — início">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>Riscou<span class="brand-bang">!</span></span>
       </a>
       <nav class="main-nav" aria-label="Navegação principal">
-        <button class="nav-link active" data-view="home"><span class="nav-icon">⌂</span><span>Início</span></button>
-        <button class="nav-link" data-view="rooms"><span class="nav-icon">◎</span><span>Salas públicas</span></button>
-        <button class="nav-link" data-action="create"><span class="nav-icon">＋</span><span>Criar sala</span></button>
-        <button class="nav-link" data-action="join"><span class="nav-icon">⌗</span><span>Entrar com código</span></button>
+        <button class="nav-link active" data-view="home">Início</button>
+        <button class="nav-link" data-view="rooms">Salas públicas</button>
+        <button class="nav-link nav-join" data-action="join">Entrar com código <span>⌗</span></button>
       </nav>
-      <div class="sidebar-bottom">
-        <div class="mini-profile">
-          <div class="avatar avatar-yellow" id="sideAvatar">N</div>
-          <div class="mini-profile-copy"><strong id="sideName">Visitante</strong><span>Pronto pra jogar?</span></div>
-          <button class="icon-button tiny" data-action="profile" aria-label="Editar perfil">✎</button>
-        </div>
-        <div class="sidebar-note"><span class="online-dot"></span> Sua próxima partida começa aqui.</div>
-      </div>
-    </aside>
+      <button class="player-pill" data-action="profile" aria-label="Editar perfil">
+        <span class="avatar avatar-yellow small" id="topAvatar">V</span>
+        <span id="topName">Visitante</span>
+        <span class="profile-caret">⌄</span>
+      </button>
+    </header>
 
     <main class="main-content">
-      <header class="topbar">
-        <button class="mobile-menu icon-button" data-action="menu" aria-label="Abrir menu">☰</button>
-        <div class="breadcrumb"><span>Riscou!</span><span class="crumb-divider">/</span><strong id="pageLabel">Início</strong></div>
-        <div class="topbar-actions">
-          <div class="player-pill"><div class="avatar avatar-yellow small" id="topAvatar">N</div><span id="topName">Visitante</span></div>
-        </div>
-      </header>
-
       <section class="view active" id="homeView">
         <div class="hero">
           <div class="hero-copy">
-            <div class="eyebrow"><span class="sparkle">✳</span> O JOGO DA GALERA</div>
-            <h1>Desenha.<br>Chuta. <em>Acerta.</em></h1>
-            <p>Uma palavra, um desenho duvidoso e várias tentativas. Reúna os amigos e descubra quem manda bem no traço — e quem só passa vergonha.</p>
+            <div class="eyebrow"><span class="eyebrow-spark">✳</span> UM JOGO DE RABISCOS E RISADAS</div>
+            <h1>Desenha.<br>Chuta. <span class="marker-word">Acerta.</span></h1>
+            <p>Uma palavra secreta, um desenho improvisado e a galera tentando adivinhar. Aqui, o rabisco mais torto também vale ponto.</p>
             <div class="hero-actions">
-              <button class="button button-primary button-large" data-action="quick-play"><span class="button-play">▶</span> Jogar agora <span class="button-arrow">↗</span></button>
-              <button class="button button-outline button-large" data-action="create"><span>＋</span> Criar sala</button>
+              <button class="button button-primary button-large" data-action="quick-play"><span class="play-icon">▶</span> Jogar agora <span class="button-arrow">↗</span></button>
+              <button class="button button-secondary button-large" data-action="create"><span class="plus-icon">＋</span> Criar sala</button>
             </div>
-            <div class="hero-social-proof"><div class="avatar-stack"><span class="avatar avatar-pink">J</span><span class="avatar avatar-blue">M</span><span class="avatar avatar-green">A</span><span class="avatar avatar-orange">+</span></div><span>Chame a galera. A diversão é melhor em grupo.</span></div>
+            <div class="hero-footnote"><span class="mini-avatars"><i>N</i><i>M</i><i>A</i><i>+</i></span><span>Chame os amigos. O caos criativo é coletivo.</span></div>
           </div>
-          <div class="hero-art" aria-label="Mascote do Riscou segurando um lápis e um desenho">
-            <div class="art-splash splash-one"></div><div class="art-splash splash-two"></div>
-            <div class="doodle-star star-one">✦</div><div class="doodle-star star-two">✳</div>
-            <div class="mascot">
-              <div class="mascot-crown">♛</div>
-              <div class="mascot-body"><div class="mascot-eye eye-left"></div><div class="mascot-eye eye-right"></div><div class="mascot-mouth"></div><div class="mascot-arm arm-left"></div><div class="mascot-arm arm-right"></div></div>
-              <div class="mascot-pencil"><span></span></div>
-              <div class="mascot-paper"><div class="paper-clip"></div><div class="cat-doodle"><span class="cat-ear left"></span><span class="cat-ear right"></span><span class="cat-face">ᴗ</span><i></i><b></b></div><div class="paper-scribble"></div></div>
+
+          <div class="hero-preview" aria-label="Prévia ilustrada de um desenho sendo adivinhado no chat">
+            <div class="preview-sticker sticker-top">QUE ISSO? 😂</div>
+            <div class="preview-board">
+              <div class="board-top"><span><i></i> ATELIÊ AO VIVO</span><span class="board-timer">00:18</span></div>
+              <div class="preview-art">
+                <svg viewBox="0 0 360 210" role="img" aria-label="Desenho divertido de um gato usando óculos">
+                  <path d="M95 150 Q73 123 89 77 L121 104 L147 61 L177 103 Q227 100 240 146 Q250 185 205 190 L116 185 Q84 180 95 150Z" fill="#FDCB6E" stroke="#1E1E2E" stroke-width="7" stroke-linejoin="round"/>
+                  <path d="M127 131 Q143 115 158 131 M189 130 Q204 115 218 130" fill="none" stroke="#1E1E2E" stroke-width="7" stroke-linecap="round"/>
+                  <path d="M164 153 Q178 167 194 151" fill="none" stroke="#FF7675" stroke-width="8" stroke-linecap="round"/>
+                  <circle cx="142" cy="132" r="19" fill="none" stroke="#6C5CE7" stroke-width="7"/><circle cx="203" cy="132" r="19" fill="none" stroke="#6C5CE7" stroke-width="7"/><path d="M161 132 L184 132" stroke="#6C5CE7" stroke-width="6" stroke-linecap="round"/>
+                  <path d="M97 157 L72 165 M232 157 L257 165 M135 184 L126 198 M206 184 L215 198" stroke="#1E1E2E" stroke-width="5" stroke-linecap="round"/>
+                  <path d="M80 45 L88 31 M106 38 L110 20 M253 55 L269 44" stroke="#FF7675" stroke-width="5" stroke-linecap="round"/>
+                  <path d="M276 94 Q292 83 306 96" fill="none" stroke="#00B894" stroke-width="5" stroke-linecap="round"/>
+                </svg>
+                <span class="draw-label">obra-prima duvidosa</span>
+              </div>
+              <div class="preview-chat">
+                <div class="chat-bubble chat-bubble-one"><b>Nick</b><span>um gato de óculos?</span></div>
+                <div class="chat-bubble chat-bubble-two"><b>Abraão</b><span>É UM PÃO KKKK</span></div>
+                <div class="chat-bubble chat-bubble-three"><b>Riscou!</b><span>Nick está quase lá…</span></div>
+              </div>
             </div>
-            <div class="art-caption"><span class="caption-dot"></span> criatividade duvidosa é bem-vinda</div>
+            <div class="preview-sticker sticker-bottom">✦ VALE TUDO NO TRAÇO</div>
+            <span class="preview-scribble scribble-a">✳</span><span class="preview-scribble scribble-b">〰</span>
           </div>
         </div>
 
-        <div class="feature-grid">
-          <article class="feature-card feature-purple"><div class="feature-icon">✎</div><div><h3>Desenhe</h3><p>Receba uma palavra e solte o artista que existe em você.</p></div><span class="feature-mark">01</span></article>
-          <article class="feature-card feature-blue"><div class="feature-icon">⌕</div><div><h3>Adivinhe</h3><p>Decifre os rabiscos antes que o tempo acabe.</p></div><span class="feature-mark">02</span></article>
-          <article class="feature-card feature-yellow"><div class="feature-icon">♛</div><div><h3>Pontue</h3><p>Some pontos, suba no placar e vire lenda.</p></div><span class="feature-mark">03</span></article>
-          <article class="feature-card feature-green"><div class="feature-icon">♧</div><div><h3>Jogue junto</h3><p>Crie uma sala e convide seus amigos por código.</p></div><span class="feature-mark">04</span></article>
-        </div>
-
-        <section class="section-block">
-          <div class="section-heading"><div><div class="eyebrow muted-eyebrow">ENCONTRE SUA TURMA</div><h2>Salas em destaque <span class="heading-star">✦</span></h2></div><button class="text-button" data-view="rooms">Ver salas <span>→</span></button></div>
-          <div class="empty-rooms" id="featuredRooms">
-            <div class="empty-illustration">✎</div><div><strong>O quadro ainda está em branco.</strong><p>Crie a primeira sala e chame seus amigos para jogar.</p></div><button class="button button-small button-secondary" data-action="create">Criar primeira sala <span>＋</span></button>
+        <section class="how-section">
+          <div class="section-heading">
+            <div><span class="section-kicker">É FÁCIL PEGAR O JEITO</span><h2>Como funciona?</h2></div>
+            <span class="heading-doodle">rabisco por rabisco ✎</span>
+          </div>
+          <div class="feature-grid">
+            <article class="feature-card feature-purple"><span class="feature-number">01</span><div class="feature-icon">✎</div><h3>Receba a palavra</h3><p>Uma palavra secreta aparece. Não conta pra ninguém!</p></article>
+            <article class="feature-card feature-yellow"><span class="feature-number">02</span><div class="feature-icon">〰</div><h3>Solte o traço</h3><p>Desenhe do seu jeito. Não precisa ser artista.</p></article>
+            <article class="feature-card feature-coral"><span class="feature-number">03</span><div class="feature-icon">⌕</div><h3>Chute sem medo</h3><p>Vale palpite sério, chute absurdo e risada alta.</p></article>
+            <article class="feature-card feature-green"><span class="feature-number">04</span><div class="feature-icon">♛</div><h3>Faça pontos</h3><p>Acerte primeiro e conquiste o topo do placar.</p></article>
           </div>
         </section>
-        <footer class="footer"><span>Riscou! <b>✳</b> Feito para desenhar sem medo de errar.</span><span>Uma ideia original, rabisco por rabisco.</span></footer>
+
+        <section class="section-block">
+          <div class="section-heading">
+            <div><span class="section-kicker">ENCONTRE SUA TURMA</span><h2>Salas em destaque <span class="title-star">✦</span></h2></div>
+            <button class="text-button" data-view="rooms">Ver todas <span>→</span></button>
+          </div>
+          <div class="empty-rooms" id="featuredRooms">
+            <div class="empty-doodle" aria-hidden="true"><span>✎</span><i></i></div>
+            <div class="empty-copy"><strong>O quadro ainda está em branco.</strong><p>Crie a primeira sala e chame a galera para rabiscar.</p></div>
+            <button class="button button-secondary button-small" data-action="create">Criar primeira sala <span>＋</span></button>
+          </div>
+        </section>
+        <footer class="footer"><span><b>Riscou!</b> Feito para desenhar sem medo de errar.</span><span>Desenha. Chuta. Acerta. <i>✳</i></span></footer>
       </section>
 
       <section class="view" id="roomsView">
-        <div class="page-intro"><div class="eyebrow muted-eyebrow">JOGUE COM A GALERA</div><h1>Salas públicas</h1><p>Encontre uma partida aberta ou crie a sua própria sala.</p></div>
-        <div class="rooms-toolbar"><div class="search-box"><span>⌕</span><input id="roomSearch" type="search" placeholder="Buscar sala pelo nome..." aria-label="Buscar sala"></div><button class="button button-primary" data-action="create">＋ Criar sala</button></div>
-        <div class="room-list" id="roomList"><div class="empty-state"><div class="empty-illustration">◎</div><h3>Nenhuma sala por aqui ainda</h3><p>Seja o primeiro a abrir as portas.</p><button class="button button-primary" data-action="create">Criar uma sala</button></div></div>
+        <div class="page-intro"><span class="section-kicker">JOGUE COM A GALERA</span><h1>Salas públicas <span class="title-star">✦</span></h1><p>Encontre uma mesa aberta ou crie a sua própria partida.</p></div>
+        <div class="rooms-toolbar"><label class="search-box"><span>⌕</span><input id="roomSearch" type="search" placeholder="Buscar sala pelo nome..." aria-label="Buscar sala"></label><button class="button button-primary" data-action="create">＋ Criar sala</button></div>
+        <div class="room-list" id="roomList"><div class="empty-state"><div class="empty-doodle">✎</div><h3>Nenhuma sala por aqui ainda</h3><p>Seja o primeiro a abrir as portas.</p><button class="button button-primary" data-action="create">Criar uma sala</button></div></div>
       </section>
 
       <section class="view" id="lobbyView">
-        <div class="page-intro lobby-intro"><div><div class="eyebrow muted-eyebrow">SALA DE ESPERA</div><h1 id="lobbyTitle">Sua sala</h1><p>Chame seus amigos. A partida começa quando todo mundo chegar.</p></div><button class="button button-outline" data-action="leave-lobby">← Voltar</button></div>
+        <div class="page-intro lobby-intro"><div><span class="section-kicker">SALA DE ESPERA</span><h1 id="lobbyTitle">Sua sala</h1><p>Junte a turma. A diversão começa quando todo mundo chegar.</p></div><button class="button button-quiet" data-action="leave-lobby">← Voltar</button></div>
         <div class="lobby-layout">
-          <div class="panel lobby-main"><div class="panel-heading"><div><span class="eyebrow muted-eyebrow">CÓDIGO DE CONVITE</span><div class="room-code" id="roomCode">ABC123</div></div><button class="button button-small button-secondary" data-action="copy-code">Copiar código ↗</button></div><div class="panel-divider"></div><div class="section-heading compact"><h2>Jogadores <span class="player-count" id="playerCount">1/8</span></h2><span class="host-tag">✦ anfitrião</span></div><div class="lobby-players" id="lobbyPlayers"></div><div class="lobby-status"><span class="online-dot"></span><span id="lobbyStatusText">Esperando a galera chegar...</span></div></div>
-          <aside class="panel lobby-settings"><span class="eyebrow muted-eyebrow">CONFIGURAÇÕES</span><div class="setting-row"><span>Categoria</span><strong id="lobbyCategory">Variadas</strong></div><div class="setting-row"><span>Rodadas</span><strong id="lobbyRounds">5</strong></div><div class="setting-row"><span>Tempo por desenho</span><strong id="lobbyTime">80 segundos</strong></div><div class="setting-row"><span>Tipo de sala</span><strong id="lobbyPrivacy">Privada</strong></div><div class="host-only-note">✦ Só o anfitrião pode iniciar a partida.</div><button class="button button-primary button-block" data-action="start-game">Começar partida <span>→</span></button></aside>
+          <div class="lobby-main">
+            <section class="ticket-card">
+              <div class="ticket-copy"><span class="ticket-kicker">SEU CONVITE PARA A BAGUNÇA</span><span class="ticket-label">CÓDIGO DA SALA</span><div class="room-code" id="roomCode">ABC123</div><span class="ticket-hint">Compartilhe com seus amigos para eles entrarem.</span></div>
+              <div class="ticket-action"><span class="ticket-scissor">✂</span><button class="button button-primary button-small" data-action="copy-code" id="copyCodeButton">Copiar código <span>↗</span></button><span class="ticket-stamp">RISCOU!<br>PASS</span></div>
+            </section>
+            <section class="players-section">
+              <div class="section-heading compact"><div><span class="section-kicker">A TURMA</span><h2>Jogadores <span class="player-count" id="playerCount">1/8</span></h2></div><span class="host-tag">♛ anfitrião</span></div>
+              <div class="lobby-players" id="lobbyPlayers"></div>
+              <div class="lobby-status"><span class="online-dot"></span><span id="lobbyStatusText">Esperando a galera chegar...</span></div>
+            </section>
+          </div>
+          <aside class="lobby-settings">
+            <span class="section-kicker">DETALHES DA PARTIDA</span><h2>Regras do jogo</h2>
+            <div class="setting-row"><span class="setting-icon">▦</span><span>Categoria</span><strong id="lobbyCategory">Variadas</strong></div>
+            <div class="setting-row"><span class="setting-icon">↻</span><span>Rodadas</span><strong id="lobbyRounds">5</strong></div>
+            <div class="setting-row"><span class="setting-icon">◷</span><span>Tempo</span><strong id="lobbyTime">80 segundos</strong></div>
+            <div class="setting-row"><span class="setting-icon">♧</span><span>Privacidade</span><strong id="lobbyPrivacy">Privada</strong></div>
+            <div class="host-only-note">✦ Só o anfitrião pode iniciar a partida.</div>
+            <button class="button button-primary button-block button-large" data-action="start-game">Começar partida <span>→</span></button>
+          </aside>
         </div>
-        <p class="prototype-note"><span>ⓘ</span> Prévia inicial: esta sala está salva neste navegador. O modo online com amigos em dispositivos diferentes será conectado na próxima etapa.</p>
+        <p class="prototype-note"><span>ⓘ</span> Prévia local: salas e jogadores ficam salvos neste navegador. O multiplayer entre dispositivos será ativado com o backend online.</p>
       </section>
 
-      <section class="view" id="gameView">
-        <div class="game-top"><div><span class="eyebrow muted-eyebrow">RODADA <b id="roundLabel">1</b></span><h1 id="gameHeading">Hora de rabiscar!</h1></div><div class="timer-pill"><span>◷</span><strong id="timer">01:20</strong></div><button class="button button-outline button-small" data-action="leave-game">Sair da partida</button></div>
-        <div class="game-layout">
-          <div class="drawing-panel panel"><div class="drawing-toolbar"><div class="tool-label">SEU ATELIÊ <span>✳</span></div><div class="color-tools" id="colorTools"><button class="color-dot selected" data-color="#252238" style="--dot:#252238" aria-label="Preto"></button><button class="color-dot" data-color="#f05c78" style="--dot:#f05c78" aria-label="Rosa"></button><button class="color-dot" data-color="#ffbd35" style="--dot:#ffbd35" aria-label="Amarelo"></button><button class="color-dot" data-color="#36b99b" style="--dot:#36b99b" aria-label="Verde"></button><button class="color-dot" data-color="#5b8def" style="--dot:#5b8def" aria-label="Azul"></button><button class="color-dot" data-color="#9561db" style="--dot:#9561db" aria-label="Roxo"></button></div><div class="tool-actions"><button class="icon-button" data-action="undo" title="Desfazer">↶</button><button class="icon-button" data-action="clear-canvas" title="Limpar">⌫</button></div></div><canvas id="drawingCanvas" aria-label="Área de desenho"></canvas><div class="drawing-footer"><span>✎ Faça seu melhor rabisco!</span><span id="wordHint">Sua palavra aparecerá aqui</span></div></div>
-          <aside class="game-side"><div class="panel word-panel"><span class="eyebrow muted-eyebrow">SUA PALAVRA</span><div class="word-display" id="wordDisplay">??????</div><small>Não deixe os outros verem!</small></div><div class="panel chat-panel"><div class="chat-heading"><h3>Palpites</h3><span class="online-dot"></span></div><div class="chat-messages" id="chatMessages"><div class="chat-system">A partida começou. Mande seu palpite!</div></div><form class="guess-form" id="guessForm"><input id="guessInput" type="text" placeholder="Digite seu palpite..." autocomplete="off" maxlength="80" aria-label="Seu palpite"><button type="submit" aria-label="Enviar palpite">➤</button></form></div><div class="panel scoreboard"><h3>Placar</h3><div id="scoreboardPlayers"></div></div></aside>
+      <section class="view game-view" id="gameView">
+        <div class="game-header">
+          <div class="game-title"><span class="section-kicker">O ATELIÊ • <b id="roundLabel">RODADA 1/5</b></span><h1 id="gameHeading">Hora de rabiscar!</h1></div>
+          <div class="secret-word-card"><span class="secret-label">PALAVRA SECRETA</span><div class="secret-word-line"><strong id="wordDisplay">??????</strong><button class="icon-button eye-button" data-action="toggle-word" id="wordToggle" aria-label="Ocultar palavra" title="Ocultar palavra">◉</button></div><span class="word-hint" id="wordHint">Só quem desenha pode ver</span></div>
+          <div class="timer-card" id="timerCard"><div class="timer-ring"><svg viewBox="0 0 54 54" aria-hidden="true"><circle class="timer-track" cx="27" cy="27" r="22"></circle><circle class="timer-progress" id="timerProgress" cx="27" cy="27" r="22"></circle></svg><span class="timer-number" id="timer">01:20</span></div><span class="timer-caption">TEMPO</span></div>
+          <button class="button button-quiet button-exit" data-action="leave-game">Sair <span>↗</span></button>
         </div>
-        <p class="prototype-note"><span>ⓘ</span> Modo de demonstração local: o desenho e o chat são interativos neste navegador, sem sincronização entre jogadores ainda.</p>
+
+        <div class="game-layout">
+          <aside class="game-score-panel">
+            <div class="game-panel-heading"><span class="section-kicker">A DISPUTA</span><h2>Placar <span>♛</span></h2></div>
+            <div class="scoreboard" id="scoreboardPlayers"></div>
+            <div class="score-legend"><span><i class="legend-pencil">✎</i> desenhando</span><span><i class="legend-check">✓</i> acertou</span></div>
+            <div class="score-note">Cada segundo conta. Seja rápido no chute!</div>
+          </aside>
+
+          <section class="drawing-panel" aria-label="Ateliê de desenho">
+            <div class="canvas-heading"><div><span class="section-kicker">SEU ATELIÊ</span><strong>Solte a criatividade!</strong></div><span class="canvas-live"><i></i> AO VIVO</span></div>
+            <div class="canvas-frame"><canvas id="drawingCanvas" aria-label="Área de desenho em branco"></canvas><span class="canvas-watermark">Riscou! ✳</span></div>
+            <div class="drawing-dock">
+              <div class="dock-topline"><span class="dock-label">CORES</span><div class="color-tools" id="colorTools">
+                <button class="color-dot selected" data-color="#1E1E2E" style="--dot:#1E1E2E" aria-label="Nanquim"></button>
+                <button class="color-dot" data-color="#6C5CE7" style="--dot:#6C5CE7" aria-label="Roxo elétrico"></button>
+                <button class="color-dot" data-color="#0984E3" style="--dot:#0984E3" aria-label="Azul"></button>
+                <button class="color-dot" data-color="#00B894" style="--dot:#00B894" aria-label="Verde menta"></button>
+                <button class="color-dot" data-color="#FDCB6E" style="--dot:#FDCB6E" aria-label="Amarelo"></button>
+                <button class="color-dot" data-color="#FF7675" style="--dot:#FF7675" aria-label="Coral"></button>
+                <button class="color-dot" data-color="#E84393" style="--dot:#E84393" aria-label="Rosa"></button>
+                <button class="color-dot" data-color="#A29BFE" style="--dot:#A29BFE" aria-label="Lavanda"></button>
+                <button class="color-dot" data-color="#6AB04C" style="--dot:#6AB04C" aria-label="Verde folha"></button>
+                <button class="color-dot" data-color="#E17055" style="--dot:#E17055" aria-label="Terracota"></button>
+                <button class="color-dot" data-color="#F39C12" style="--dot:#F39C12" aria-label="Laranja"></button>
+                <button class="color-dot" data-color="#74B9FF" style="--dot:#74B9FF" aria-label="Azul céu"></button>
+                <button class="color-dot" data-color="#8D6E63" style="--dot:#8D6E63" aria-label="Marrom"></button>
+                <button class="color-dot" data-color="#636E72" style="--dot:#636E72" aria-label="Cinza"></button>
+                <button class="color-dot" data-color="#FFFFFF" style="--dot:#FFFFFF" aria-label="Branco"></button>
+                <button class="color-dot" data-color="#2D3436" style="--dot:#2D3436" aria-label="Grafite"></button>
+              </div></div>
+              <div class="dock-bottomline">
+                <div class="brush-sizes" aria-label="Tamanho do pincel"><span class="dock-label">PINCEL</span><button class="size-button" data-size="2" aria-label="Pincel fino"><i style="--size:4px"></i></button><button class="size-button selected" data-size="5" aria-label="Pincel médio"><i style="--size:8px"></i></button><button class="size-button" data-size="9" aria-label="Pincel grosso"><i style="--size:13px"></i></button><button class="size-button" data-size="15" aria-label="Pincel extra grosso"><i style="--size:18px"></i></button></div>
+                <div class="tool-actions" aria-label="Ferramentas">
+                  <button class="tool-button" data-tool="eraser" aria-label="Borracha" title="Borracha">⌫</button>
+                  <button class="tool-button" data-tool="fill" aria-label="Balde de tinta" title="Preencher fundo">▨</button>
+                  <button class="tool-button" data-action="undo" aria-label="Desfazer (Ctrl+Z)" title="Desfazer (Ctrl+Z)">↶</button>
+                  <button class="tool-button tool-clear" data-action="clear-canvas" aria-label="Limpar tela" title="Limpar tela">♲</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <aside class="game-chat-panel">
+            <div class="chat-panel-heading"><div><span class="section-kicker">NO QUE VOCÊ TÁ PENSANDO?</span><h2>Palpites <span class="chat-count" id="chatCount">0</span></h2></div><span class="chat-online"><i></i> ao vivo</span></div>
+            <div class="chat-messages" id="chatMessages"><div class="chat-system">A partida começou. Mande seu palpite!</div></div>
+            <form class="guess-form" id="guessForm"><input id="guessInput" type="text" placeholder="Digite seu palpite..." autocomplete="off" maxlength="80" aria-label="Seu palpite"><button type="submit" aria-label="Enviar palpite">↗</button></form>
+            <div class="chat-footnote">Enter para enviar • Seja criativo!</div>
+          </aside>
+        </div>
+        <p class="prototype-note game-prototype-note"><span>ⓘ</span> Modo de demonstração local: o desenho e os palpites são interativos neste navegador, sem sincronização com outros jogadores ainda.</p>
       </section>
     </main>
   </div>
@@ -115,7 +199,7 @@
     <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <button class="modal-close icon-button" data-action="close-modal" aria-label="Fechar">×</button>
       <div class="modal-sticker" id="modalSticker">✎</div>
-      <div class="eyebrow muted-eyebrow" id="modalEyebrow">VAMOS JOGAR?</div>
+      <div class="section-kicker" id="modalEyebrow">VAMOS JOGAR?</div>
       <h2 id="modalTitle">Criar uma sala</h2>
       <p class="modal-description" id="modalDescription">Prepare a partida e convide quem você quiser.</p>
       <form id="createForm" class="modal-form">
