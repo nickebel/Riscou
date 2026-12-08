@@ -47,7 +47,7 @@ Arquivos principais:
 - `index.html` — estrutura das telas, modais e ferramentas do Ateliê.
 - `styles.css` — sistema visual, superfícies, responsividade e estados interativos.
 - `app.js` — navegação, criação/entrada em salas e demonstração local de jogo.
-- `assets/riscou-mascot-sticker.webp` — mascote lápis recortado em sticker transparente, derivado da imagem enviada.
+- `assets/riscou-mascot-sticker.webp` — mascote lápis em WebP válido, usando a arte original enviada com seu fundo verde texturizado.
 - `assets/riscou-mascot.webp` — versão original do mascote com fundo verde texturizado.
 - `favicon.svg` — ícone do Riscou!.
 
