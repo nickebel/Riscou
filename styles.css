@@ -132,7 +132,7 @@ button,input,select{font:inherit}button{cursor:pointer;color:inherit}button:focu
 .lobby-slot span{font-size:17px;color:#A5A0AE}
 .lobby-status{display:flex;align-items:center;gap:9px;background:#F0FAF6;border-radius:8px;padding:10px;margin-top:13px;color:#397B68;font-size:10px;font-weight:700}
 .online-dot{width:8px;height:8px;border-radius:50%;background:var(--mint);display:inline-block;box-shadow:0 0 0 3px #00B89422;flex-shrink:0}
-.featured-room-card{flex:1;min-width:0}.empty-rooms:has(.featured-room-card){border-style:solid;align-items:stretch}\n.lobby-settings{background:#fff;border:2px solid var(--ink);border-radius:15px;box-shadow:4px 4px 0 var(--ink);padding:21px;display:flex;flex-direction:column;align-items:stretch}
+.featured-room-card{flex:1 1 260px;min-width:0}.empty-rooms:has(.featured-room-card){border-style:solid;align-items:stretch}\n.lobby-settings{background:#fff;border:2px solid var(--ink);border-radius:15px;box-shadow:4px 4px 0 var(--ink);padding:21px;display:flex;flex-direction:column;align-items:stretch}
 .lobby-settings h2{font-size:23px;margin:5px 0 13px}
 .setting-row{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:7px;align-items:center;padding:13px 0;border-bottom:1px dashed #DED9CF;color:#666477;font-size:11px}
 .setting-icon{width:25px;height:25px;display:grid;place-items:center;border-radius:7px;background:#F0EDFF;color:var(--purple);font-size:15px}
